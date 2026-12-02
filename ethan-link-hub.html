@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B132B" id="themeColorMeta" />
+
+    <title>Ethan | Personal Links</title>
+    <meta
+      name="description"
+      content="Find all of Ethan's social media, projects and contact links in one place."
+    />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --navy: #0b132b;
+        --black: #000000;
+        --card: rgba(15, 27, 52, 0.72);
+        --card-hover: rgba(25, 43, 75, 0.85);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(91, 192, 235, 0.35);
+        --text: #f5f7ff;
+        --muted: #8994aa;
+        --blue: #5bc0eb;
+        --bg-radial: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(35, 75, 135, 0.22),
+          transparent 55%
+        );
+        --bg-linear: linear-gradient(
+          145deg,
+          #000000 0%,
+          #080f21 45%,
+          #0b132b 100%
+        );
+        --glow-left: rgba(30, 100, 180, 0.08);
+        --glow-right: rgba(91, 192, 235, 0.07);
+        --floating-bg: rgba(11, 19, 43, 0.82);
+        --floating-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        --card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.22);
+        --icon-bg: rgba(255, 255, 255, 0.055);
+        --status-bg: rgba(255, 255, 255, 0.045);
+        --status-text: #d7dceb;
+        --arrow-color: #65738e;
+        --footer-text: #66728b;
+        --footer-border: rgba(255, 255, 255, 0.055);
+        --github-color: #ffffff;
+      }
+
+      :root[data-theme="light"] {
+        --navy: #ffffff;
+        --black: #f4f7fc;
+        --card: rgba(255, 255, 255, 0.78);
+        --card-hover: rgba(255, 255, 255, 0.96);
+        --border: rgba(15, 27, 52, 0.09);
+        --border-hover: rgba(2, 132, 199, 0.42);
+        --text: #0f172a;
+        --muted: #55627a;
+        --blue: #0284c7;
+        --bg-radial: radial-gradient(
+          ellipse at 50% 0%,
+          rgba(2, 132, 199, 0.14),
+          transparent 58%
+        );
+        --bg-linear: linear-gradient(
+          145deg,
+          #f8fafc 0%,
+          #eef4fb 50%,
+          #e2ecf8 100%
+        );
+        --glow-left: rgba(2, 132, 199, 0.09);
+        --glow-right: rgba(56, 189, 248, 0.1);
+        --floating-bg: rgba(255, 255, 255, 0.86);
+        --floating-shadow: 0 8px 28px rgba(15, 23, 42, 0.1);
+        --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.09);
+        --icon-bg: rgba(15, 23, 42, 0.045);
+        --status-bg: rgba(15, 23, 42, 0.04);
+        --status-text: #334155;
+        --arrow-color: #8492a6;
+        --footer-text: #64748b;
+        --footer-border: rgba(15, 23, 42, 0.08);
+        --github-color: #0f172a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background: var(--bg-radial), var(--bg-linear);
+        overflow-x: hidden;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+
+      /* Background decoration */
+      body::before {
+        content: "";
+        position: fixed;
+        width: 450px;
+        height: 450px;
+        top: 20%;
+        left: -250px;
+        background: var(--glow-left);
+        filter: blur(120px);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        transition: background 0.35s ease;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        width: 400px;
+        height: 400px;
+        bottom: 0;
+        right: -200px;
+        background: var(--glow-right);
+        filter: blur(120px);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        transition: background 0.35s ease;
+      }
+
+      /* Top navigation */
+      .top-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 75px;
+        padding: 0 7%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 100;
+        pointer-events: none;
+      }
+
+      /* Theme toggle button */
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--floating-bg);
+        color: var(--text);
+        font-size: 16px;
+        cursor: pointer;
+        backdrop-filter: blur(18px);
+        box-shadow: var(--floating-shadow);
+        pointer-events: auto;
+        transition:
+          transform 0.25s ease,
+          background 0.3s ease,
+          border-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        transform: translateY(-2px) scale(1.05);
+        border-color: var(--border-hover);
+        color: var(--blue);
+      }
+
+      .theme-toggle:active {
+        transform: scale(0.96);
+      }
+
+      /* Floating profile */
+      .floating-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 17px 8px 8px;
+        margin-left: auto;
+
+        background: var(--floating-bg);
+        border: 1px solid var(--border);
+        border-radius: 50px;
+        backdrop-filter: blur(18px);
+        box-shadow: var(--floating-shadow);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-18px) scale(0.9);
+
+        transition:
+          opacity 0.35s ease,
+          transform 0.35s ease,
+          visibility 0.35s ease,
+          background 0.35s ease,
+          border-color 0.35s ease;
+
+        pointer-events: auto;
+      }
+
+      .floating-profile.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+
+      .floating-profile img {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(91, 192, 235, 0.7);
+      }
+
+      .floating-profile span {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+
+      /* Main container */
+      .container {
+        width: 100%;
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 90px 24px 45px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Main profile */
+      .profile {
+        text-align: center;
+        margin-bottom: 38px;
+        animation: fadeUp 0.8s ease both;
+      }
+
+      .avatar-wrapper {
+        width: 135px;
+        height: 135px;
+        margin: 0 auto 22px;
+        padding: 4px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #5bc0eb, #1c3e70, #5bc0eb);
+        box-shadow: 0 0 35px rgba(91, 192, 235, 0.2);
+      }
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid var(--navy);
+        transition: border-color 0.35s ease;
+      }
+
+      .profile h1 {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+      }
+
+      .profile .description {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .profile .username {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 600;
+        margin-top: 10px;
+      }
+
+      /* Status */
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 22px;
+        padding: 9px 16px;
+        border-radius: 30px;
+        background: var(--status-bg);
+        border: 1px solid var(--border);
+        color: var(--status-text);
+        font-size: 12px;
+        font-weight: 500;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f0ad4e;
+        box-shadow: 0 0 10px rgba(240, 173, 78, 0.55);
+      }
+
+      /* Section title */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 35px 0 17px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .section-title::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, var(--border), transparent);
+      }
+
+      /* Social links */
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .link-card {
+        min-height: 94px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 17px 22px;
+
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 17px;
+        backdrop-filter: blur(12px);
+
+        text-decoration: none;
+        color: var(--text);
+
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          background 0.3s ease,
+          box-shadow 0.3s ease,
+          color 0.35s ease;
+
+        animation: fadeUp 0.7s ease both;
+      }
+
+      .link-card:hover {
+        transform: translateY(-4px);
+        background: var(--card-hover);
+        border-color: var(--border-hover);
+        box-shadow: var(--card-shadow-hover);
+      }
+
+      .icon-box {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        background: var(--icon-bg);
+        font-size: 27px;
+        transition:
+          transform 0.3s ease,
+          background 0.35s ease;
+      }
+
+      .link-card:hover .icon-box {
+        transform: scale(1.08);
+      }
+
+      .link-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .link-info h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .link-info p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .link-arrow {
+        color: var(--arrow-color);
+        font-size: 14px;
+        transition:
+          transform 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .link-card:hover .link-arrow {
+        color: var(--blue);
+        transform: translateX(4px);
+      }
+
+      /* Brand colors */
+      .github {
+        color: var(--github-color);
+      }
+      .telegram {
+        color: #2aabee;
+      }
+      .instagram {
+        color: #e1306c;
+      }
+      .linkedin {
+        color: #0a66c2;
+      }
+      .whatsapp {
+        color: #25d366;
+      }
+      .discord {
+        color: #5865f2;
+      }
+      .youtube {
+        color: #ff0033;
+      }
+      .portfolio {
+        color: var(--blue);
+      }
+      .email {
+        color: #ea4335;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        margin-top: 48px;
+        padding: 20px 0;
+        color: var(--footer-text);
+        font-size: 11px;
+        border-top: 1px solid var(--footer-border);
+        transition:
+          color 0.35s ease,
+          border-color 0.35s ease;
+      }
+
+      footer span {
+        color: var(--blue);
+      }
+
+      /* Animations */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .container {
+          padding: 85px 18px 30px;
+        }
+
+        .top-bar {
+          padding: 0 18px;
+        }
+
+        .theme-toggle {
+          width: 38px;
+          height: 38px;
+          font-size: 15px;
+        }
+
+        .profile h1 {
+          font-size: 28px;
+        }
+
+        .avatar-wrapper {
+          width: 120px;
+          height: 120px;
+        }
+
+        .link-card {
+          min-height: 85px;
+          padding: 14px 16px;
+          gap: 15px;
+        }
+
+        .icon-box {
+          width: 52px;
+          height: 52px;
+          min-width: 52px;
+          font-size: 24px;
+        }
+
+        .link-info h3 {
+          font-size: 14px;
+        }
+
+        .link-info p {
+          font-size: 11px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top bar: theme toggle & floating profile -->
+    <div class="top-bar">
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Toggle color theme"
+        title="Switch theme"
+      >
+        <i class="fa-solid fa-sun" id="themeIcon"></i>
+      </button>
+
+      <div class="floating-profile" id="floatingProfile">
+        <img src="./assets/IMG-2257498.png" alt="Ethan" data-avatar />
+        <span data-name>Ethan</span>
+      </div>
+    </div>
+
+    <main class="container">
+      <!-- Main profile -->
+      <header class="profile" id="mainProfile">
+        <div class="avatar-wrapper">
+          <img
+            src="./assets/IMG-2257498.png"
+            alt="Ethan's profile picture"
+            class="avatar"
+            data-avatar
+          />
+        </div>
+
+        <h1 data-name>Ethan</h1>
+
+        <p class="description">
+          Programmer & Photographer. Building things, exploring ideas and
+          capturing moments.
+        </p>
+
+        <p class="username" data-handle>@ethan</p>
+
+        <div class="status">
+          <span class="status-dot"></span>
+          <span>Currently Busy · Working</span>
+        </div>
+      </header>
+
+      <!-- Social media -->
+      <section>
+        <div class="section-title">Social Media</div>
+        <div class="links" id="socialLinks"></div>
+      </section>
+
+      <!-- Personal projects -->
+      <section>
+        <div class="section-title">My Work</div>
+        <div class="links" id="workLinks"></div>
+      </section>
+
+      <!-- Contact -->
+      <section>
+        <div class="section-title">Get in Touch</div>
+        <div class="links" id="contactLinks"></div>
+      </section>
+
+      <footer>Designed & built with <span>♥</span> by Ethan</footer>
+    </main>
+
+    <script>
+      const PROFILE_CONFIG = {
+        name: "Ethan",
+        // handle: "@ethan",
+        avatar: "./assets/IMG-2257498.png",
+
+        links: {
+          social: [
+            {
+              key: "github",
+              title: "GitHub",
+              description: "My repositories, projects and code.",
+              url: "https://github.com/MMDREZA7",
+              iconClass: "fa-brands fa-github",
+            },
+            {
+              key: "telegram",
+              title: "Telegram",
+              description: "Let's connect and chat.",
+              url: "http://t.me/MRH_DV",
+              iconClass: "fa-brands fa-telegram",
+            },
+            {
+              key: "instagram",
+              title: "Instagram",
+              description: "Photos, moments and daily life.",
+              url: "https://www.instagram.com/m_m_d_r_e_z_a?",
+              iconClass: "fa-brands fa-instagram",
+            },
+            // {
+            //   key: "linkedin",
+            //   title: "LinkedIn",
+            //   description: "Professional profile and experience.",
+            //   url: "https://linkedin.com/in/YOUR_USERNAME",
+            //   iconClass: "fa-brands fa-linkedin-in",
+            // },
+            // {
+            //   key: "whatsapp",
+            //   title: "WhatsApp",
+            //   description: "Contact me directly.",
+            //   url: "https://wa.me/YOUR_PHONE_NUMBER",
+            //   iconClass: "fa-brands fa-whatsapp",
+            // },
+            // {
+            //   key: "discord",
+            //   title: "Discord",
+            //   description: "Gaming, conversations and communities.",
+            //   url: "https://discord.com/users/YOUR_USER_ID",
+            //   iconClass: "fa-brands fa-discord",
+            // },
+            // {
+            //   key: "youtube",
+            //   title: "YouTube",
+            //   description: "Videos and content I share.",
+            //   url: "https://youtube.com/@YOUR_CHANNEL",
+            //   iconClass: "fa-brands fa-youtube",
+            // },
+          ],
+
+          work: [
+            {
+              key: "portfolio",
+              title: "Portfolio",
+              description: "Explore my work and personal projects.",
+              url: "https://portfolio.ethanheida.ir/",
+              iconClass: "fa-solid fa-code",
+            },
+          ],
+
+          contact: [
+            {
+              key: "email",
+              title: "Email",
+              description: "Feel free to send me an email.",
+              url: "mailto:ethanheidapg@gmail.com",
+              iconClass: "fa-solid fa-envelope",
+              isMailto: true,
+            },
+          ],
+        },
+      };
+
+      function renderLinkCards(containerId, items) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        container.innerHTML = items
+          .map((item) => {
+            const targetAttrs = item.isMailto
+              ? ""
+              : 'target="_blank" rel="noopener noreferrer"';
+
+            return `
+              <a
+                href="${item.url}"
+                ${targetAttrs}
+                class="link-card"
+                data-link-key="${item.key}"
+              >
+                <div class="icon-box ${item.key}">
+                  <i class="${item.iconClass}"></i>
+                </div>
+
+                <div class="link-info">
+                  <h3>${item.title}</h3>
+                  <p>${item.description}</p>
+                </div>
+
+                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+              </a>
+            `;
+          })
+          .join("");
+      }
+
+      function applyProfileConfig(config) {
+        document.querySelectorAll("[data-avatar]").forEach((img) => {
+          img.src = config.avatar;
+          img.alt = config.name;
+        });
+
+        document.querySelectorAll("[data-name]").forEach((el) => {
+          el.textContent = config.name;
+        });
+
+        document.querySelectorAll("[data-handle]").forEach((el) => {
+          el.textContent = config.handle;
+        });
+
+        renderLinkCards("socialLinks", config.links.social);
+        renderLinkCards("workLinks", config.links.work);
+        renderLinkCards("contactLinks", config.links.contact);
+      }
+
+      applyProfileConfig(PROFILE_CONFIG);
+
+      // Theme management (dark / light)
+      const THEME_STORAGE_KEY = "ethan-links-theme";
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeColorMeta = document.getElementById("themeColorMeta");
+
+      function getInitialTheme() {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === "light" || savedTheme === "dark") {
+          return savedTheme;
+        }
+        return window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+      }
+
+      function setTheme(theme) {
+        const isLight = theme === "light";
+        document.documentElement.setAttribute(
+          "data-theme",
+          isLight ? "light" : "dark",
+        );
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+
+        themeIcon.className = isLight ? "fa-solid fa-moon" : "fa-solid fa-sun";
+        themeColorMeta.setAttribute("content", isLight ? "#F8FAFC" : "#0B132B");
+      }
+
+      setTheme(getInitialTheme());
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme =
+          document.documentElement.getAttribute("data-theme") || "dark";
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      // Floating profile visibility
+      const mainProfile = document.getElementById("mainProfile");
+      const floatingProfile = document.getElementById("floatingProfile");
+
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            floatingProfile.classList.remove("visible");
+          } else {
+            floatingProfile.classList.add("visible");
+          }
+        },
+        {
+          threshold: 0,
+          rootMargin: "-20px 0px 0px 0px",
+        },
+      );
+
+      observer.observe(mainProfile);
+    </script>
+  </body>
+</html>
